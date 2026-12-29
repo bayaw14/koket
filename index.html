@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Montera köket i 3D</title>
+<meta name="claude:search" content="Interaktiv monteringsguide i 3D för ett IKEA METOD-kök med HAVSTORP beige, köksö och högskåpsvägg. 32 steg med över 200 animerade närbilder: mäta och rita upp, stommar, skenor, ben, lådor, gångjärn, bänkskiva, diskho, häll, fläkt och sockel. Montera ett skåp i taget eller hela köket i ordning. Film med svensk röst till varje steg och skåp. Byggplan dag för dag, verktygslista, inköp som inte ingår och skanning av koden på kartongen, som säger vilket skåp den hör till. Köksmontering, packlista, steg för steg.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="stage" aria-label="3D-modell av köket">
+  <div id="wait">Laddar 3D-modellen …</div>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="views">
+    <button class="chip" id="v-kok">Visa i köket</button><button class="chip" id="v-step">Återställ vyn</button><button class="chip" id="v-all">Hela köket</button><button class="chip" id="v-top">Ovanifrån</button>
+    <button class="chip" id="o-tal" aria-pressed="false" hidden>Läs upp</button><button class="chip" id="o-dim" aria-pressed="true">Mått</button><button class="chip" id="o-tag" aria-pressed="true">Skåpnummer</button><button class="chip" id="o-ghost" aria-pressed="false">Visa det som återstår</button>
+  </div>
+  <div id="sliders"><label for="s-exp">Sprängskiss</label><input type="range" id="s-exp" min="0" max="1" step="0.01" value="0"><label for="s-open">Öppna luckor</label><input type="range" id="s-open" min="0" max="1" step="0.01" value="0"></div>
+  <div id="lens" aria-hidden="true" hidden><canvas></canvas><b></b></div>
+  <div id="info" role="status" hidden></div>
+</main>
+<section id="film" aria-label="Filmen" hidden>
+  <div class="top"><b></b><button class="quiet" id="f-ut">Stäng filmen</button></div>
+  <video controls playsinline preload="metadata"></video>
+  <p id="f-text"></p>
+  <div class="fot"><button class="quiet" id="f-prev">Förra filmen</button><button class="quiet" id="f-fart">Hastighet 1×</button><button class="main" id="f-next">Nästa film</button><p role="status" hidden></p></div>
+</section>
+<div id="bar">
+  <div id="phases" role="group" aria-label="Moment"></div>
+  <button class="quiet" id="prev">Förra</button><button class="quiet" id="play">Spela igen</button>
+  <input type="range" id="scrub" min="0" max="1" step="0.001" value="1" aria-label="Spola i steget">
+  <button class="main" id="next">Nästa steg</button>
+</div>
+<aside>
+  <div id="tabs" role="tablist">
+    <button role="tab" id="t-skap" data-t="skap">Skåp</button><button role="tab" id="t-delar" data-t="delar">Hitta låda</button><button role="tab" id="t-koll" data-t="koll">Kolla delar</button><button role="tab" id="t-film" data-t="film">Film</button><button role="tab" id="t-steg" data-t="steg">Steget</button><button role="tab" id="t-alla" data-t="alla">Alla steg</button><button role="tab" id="t-plan" data-t="plan">Plan</button><button role="tab" id="t-kolla" data-t="kolla">Kolla först</button>
+  </div>
+  <div id="pane" role="tabpanel" tabindex="-1"></div>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="js/bom.js"></script>
+<script src="js/steps.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/bench.js"></script>
+<script src="js/guides.js"></script>
+<script src="js/guides2.js"></script>
+<script src="js/guides3.js"></script>
+<script src="js/guides0.js"></script>
+<script src="js/skap.js"></script>
+<script src="js/filmer.js"></script>
+<script src="js/film.js"></script>
+<script src="js/ljus.js"></script>
+<script src="js/skanna.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
