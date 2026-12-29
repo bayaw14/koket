@@ -33,7 +33,8 @@
   function nails(b, P, o, m1, m2, n) {
     const x = o.w / 2 - 8, y = o.d / 2 + .5, c = [[-x, 26 + (o.nz || 0)], [x, 26 + (o.nz || 0)], [x, o.h - 26]], spec = { tool: 'hammare', name: 'Spik', art: '319503' };
     c.forEach((p, i) => { const sx = Math.sign(p[0]), sz = i < 2 ? -1 : 1; b.arrow([sx * (o.w / 2 + 14), y + 6, p[1] + sz * -70], [-sx, 0, 0], { m: m1, o: 1.4 + i * 1.5, d: 1, s: .9 }); b.put(P, 'spik', [p[0], y, p[1]], [0, -1, 0], Object.assign({ m: m1, o: 2 + i * 1.5, d: .9 }, spec)); });
-    [-1, 1].forEach((s, i) => { const nd = b.node(P, { c: [s * (x - 12), y + 6, o.h - 55], m: m2, o: i * .7, f: [0, 140, 0], name: 'Plastkloss', art: '10036383' }); nd.box(s * (x - 12) - 14, s * (x - 12) + 14, y, y + 12, o.h - 80, o.h - 56, b.H.plast).box(s * (x - 12) - 14, s * (x - 12) + 14, y, y + 6, o.h - 56, o.h - 42, b.H.plast); b.put(P, 'spik', [s * (x - 12), y + 12, o.h - 68], [0, -1, 0], Object.assign({ m: m2, o: .8 + i * .7, d: .8 }, spec)); });
+    /* klossarna sitter i nederkanten i alla IKEA:s häften: skenan håller avståndet upptill, klossarna nertill. Fläktskåpet är öppet nertill, där sitter de på sidorna */
+    [-1, 1].forEach((s, i) => { const k = s * (o.nz ? o.w / 2 - 14 : o.w / 2 - T - 16), nd = b.node(P, { c: [k, y + 6, 16], m: m2, o: i * .7, f: [0, 140, 0], name: 'Plastkloss', art: '10036383' }); nd.box(k - 14, k + 14, y, y + 12, 0, 24, b.H.plast).box(k - 14, k + 14, y, y + 6, 24, 36, b.H.plast); b.put(P, 'spik', [k, y + 12, 11], [0, -1, 0], Object.assign({ m: m2, o: .8 + i * .7, d: .8 }, spec)); });
     const pts = [], side2 = Math.max(2, Math.round((n - 2) / 2)); for (let i = 1; i <= side2; i++) for (const s of [-1, 1]) pts.push([s * x, (o.nz || 0) + (o.h - (o.nz || 0)) * i / (side2 + 1)]); pts.push([-o.w / 5, 9 + (o.nz || 0)], [o.w / 5, 9 + (o.nz || 0)]);
     pts.slice(0, n).forEach((p, i) => b.put(P, 'spik', [p[0], y, p[1]], [0, -1, 0], Object.assign({ m: m2, o: 2.4 + i * (n > 12 ? .3 : .45), d: .7 }, spec)));
   }
@@ -42,7 +43,7 @@
   /* ---------- texter som återkommer ---------- */
   const tTap = (n, k) => ['Skruva i excentertapparna', `Lägg sidorna på mattan med insidan uppåt. Skruva i ${n} excentertappar i de hål som pekas ut i häftet${k || ''}. Skruva tills kragen ligger mot skivan, inte längre.`, { n: n + '×', tool: SM, view: [0, 38], w: 'Sidorna är spegelvända. Lägg dem med bakkanten (spåret för ryggen) åt samma håll innan ni skruvar.' }];
   const tNail = ['Spika hörn för hörn i rät vinkel', 'Vänd stommen så att den ligger på framsidan. Känn med vinkelhake att hörnet är 90 grader, tryck in ryggen i hörnet och slå i spiken. Gör sedan nästa hörn, och nästa.', { n: '3×', tool: 'Hammare, Vinkelhake', view: [24, 52], lr: 26, w: 'Spiken ska gå ner i sidans kant. Sitter den för långt ut spricker kanten, för långt in missar den skivan.' }];
-  const tBlock = n => ['Klossar och resten av spikarna', `Slå fast de två plastklossarna i ryggens övre hörn. De håller avståndet till väggen. Spika sedan runt om med ${n} spik.`, { n: `2 + ${n}×`, tool: 'Hammare', view: [24, 52], lr: 25 }];
+  const tBlock = n => ['Klossar och resten av spikarna', `Slå fast de två plastklossarna i skåpets nedre hörn. De håller avståndet till väggen. Spika sedan runt om med ${n} spik.`, { n: `2 + ${n}×`, tool: 'Hammare', view: [24, 52], lr: 25 }];
   const kitBase = (r) => [['6', 'Excentertapp', '118331'], ['6', 'Excenterlås', '113434'], ['6', 'Träplugg', '101351'], ['6', 'Beslagsskruv', '10046940'], ['4', 'Skruv till skenorna upptill', '108530'], ['8', 'Skruv för att skruva ihop skåp', '10035574'], ['2', 'Upphängningsbeslag', '10049278'], ['2', 'Låsbricka', '124526'], ['2', 'Täckkåpa', '124518'], ['2', 'Plastkloss till ryggen', '10036383'], ['2', 'Metallskena, fram och bak', ''], [r, 'Plastclips till framskenan', '124528'], ['1', 'Påse med spik', '319503']];
 
   /* ---------- bänkskåp och häll-/diskbänksskåp ---------- */
@@ -127,7 +128,7 @@
       ['Skjut in de två ryggbitarna', 'Ryggen är delad. Skjut in den ena biten uppifrån vid botten och den andra vid ovansidan. Mitt på lämnas en öppning för luft och kablar.', { n: '2×', view: [-24, 34], lens: false }],
       ['Lägg på andra sidan', 'Sätt sex pluggar i kanterna. Sänk ner den andra sidan, en person i varje ände, så att alla tappar går in samtidigt. Lås med sex excentrar.', { n: '6×', tool: SM, view: [22, 32] }],
       ['Spika hörn för hörn i rät vinkel', 'Vänd skåpet så att det ligger på framsidan. Känn med vinkelhake och spika ett hörn i taget.', { n: '3×', tool: 'Hammare, Vinkelhake', view: [60, 34], lr: 26, w: 'Vänd det två personer. Skåpet är vekt innan ryggen är spikad.' }],
-      ['Klossar och resten av spikarna', 'Slå fast plastklossarna i de övre hörnen och spika hela vägen runt ryggen.', { n: '2 + 23×', tool: 'Hammare', view: [60, 34], lr: 25 }]] },
+      ['Klossar och resten av spikarna', 'Slå fast plastklossarna i de nedre hörnen och spika hela vägen runt ryggen.', { n: '2 + 23×', tool: 'Hammare', view: [60, 34], lr: 25 }]] },
   b => {
     /* skåpet ligger: sin höjd längs -x i världen (roten vriden), vänster sida underst */
     const o = { w: 600, d: 600, h: 2200, tapp: '112996' }, S = b.node(null, { c: [0, 0, 1100], name: 'Stomme', quiet: true, p: [0, 0, 300 - 1100], r: [0, -90, 0] });
