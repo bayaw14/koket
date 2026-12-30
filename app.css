@@ -183,3 +183,4 @@ button:disabled { opacity: .4; cursor: default; }
 .plock li > div b { font-size: 24px; line-height: 1.1; color: var(--blue); } .plock li.har > div b { color: var(--soft); } .liten { font-size: 18px !important; color: var(--ink) !important; }
 .delas { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 14px; } .delas th, .delas td { padding: 6px 4px; border-top: 1px solid var(--line); text-align: right; font-size: 15px; } .delas th { font-weight: 600; border: 0; } .delas th:first-child, .delas td:first-child { text-align: left; padding-left: 0; } .delas td:not(:first-child) { font-weight: 700; font-size: 18px; }
 .behov { font-size: 17px; margin: 0 0 12px; }
+.matt td:not(:first-child) { font-size: 16px; } .matt th, .matt td { padding-left: 6px; } .matt td:first-child, .matt th:first-child { font-size: 14px; line-height: 1.25; }

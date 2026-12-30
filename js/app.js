@@ -373,6 +373,7 @@
     } else if (S.tab === 'steg') h = `<p class="meta">Steg ${S.step} av ${STEPS.length}. ${PHASES[s.ph]}</p><h1>${s.t}</h1>
       ${Film.finns(S.step) ? `<button class="main wide" data-film="${S.step}">Se filmen, ${Film.tid(FILMER[S.step].l)} minuter</button>` : ''}
       ${all.length ? `<button class="${Film.finns(S.step) ? 'quiet' : 'main'} wide" data-m="1">Visa närbilderna, ${all.length} moment</button>` : ''}
+      ${s.tab ? `<h2 class="liten">${s.tab.t}</h2><p class="meta">${s.tab.u}</p><table class="delas matt"><thead><tr>${s.tab.h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${s.tab.r.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}
       <ol class="todo">${s.todo.map(t => `<li><span>${t}</span></li>`).join('')}</ol>
       ${s.warn ? `<p class="warn"><strong>Se upp:</strong> ${s.warn}</p>` : ''}${s.tip ? `<p class="tip">${s.tip}</p>` : ''}
       ${all.length ? `<h2>Så monteras delarna</h2>${list(0)}` : ''}
