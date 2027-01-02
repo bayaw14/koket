@@ -54,7 +54,7 @@ const STEPS = [
       'Spika hörn för hörn: känn med vinkelhake att hörnet är 90 grader innan spiken går i.',
       'Skåp 7 och 9 är öppna upptill för häll och diskho. Skåp 19 har plats för fläkten och borras för den innan det stängs.'],
     warn: 'Högskåpet (nr 3) byggs liggande. Bygg det i köket, nära sin plats, och innan ön ställs på plats. Var två när det ska vändas.' },
-  { ph: 1, t: 'Montera benen', det: ['ben'], cam: [[1500, -5600, 900], [-150, -3500, 330]],
+  { ph: 1, t: 'Montera benen', det: ['ben'], ben: 1, cam: [[1500, -5600, 900], [-150, -3500, 330]],
     who: '1 person', tools: ['Inga verktyg'],
     todo: ['Sätt ben på skåp 2, 3, 6, 7, 8, 9, 12 och 13. Väggskåp och överskåp ska inte ha ben.',
       'Där två skåp står bredvid varandra kan de dela på ben, så att ett ben stöder båda.',

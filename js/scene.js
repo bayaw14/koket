@@ -141,8 +141,10 @@ var Kitchen = (function () {
     box(p, a + T, b - T, y0, y1 - 3, z0, z0 + T, M.white); box(p, a + T, b - T, y0, y1 - 3, z0 + h - T, z0 + h, M.white);
     box(p, a + 1, b - 1, y1 - 3, y1, z0, z0 + h, M.back);
   }
-  function legs(p, w) {
-    for (const x of [-w / 2 + 55, w / 2 - 55]) for (const y of [-170, 200]) { cyl(p, 21, 66, M.plastic, x, y, 47); cyl(p, 24, 14, M.plastic, x, y, 7); }
+  /* ben under ett skåp. Skåp i samma rad delar på benen i skarven: bd i plan.js = vänstra benen sitter på grannen, c.nr någons bd = högra benen står i skarven */
+  function legs(p, w, nr, gap) {
+    const X = []; if (!SKAP.find(c => c.nr === nr).bd) X.push(-w / 2 + 55); X.push(SKAP.some(c => c.bd === nr) ? w / 2 + (gap || 0) / 2 : w / 2 - 55);
+    for (const x of X) for (const y of [-170, 200]) { cyl(p, 21, 66, M.plastic, x, y, 47); cyl(p, 24, 14, M.plastic, x, y, 7); }
   }
   function barHandle(p, x, z, y) { box(p, x - 63, x + 63, y - 29, y - 21, z - 5.5, z + 5.5, M.chrome); box(p, x - 58, x - 50, y - 21, y, z - 4, z + 4, M.chrome, true); box(p, x + 50, x + 58, y - 21, y, z - 4, z + 4, M.chrome, true); }
   function knob(p, x, z, y) { cyl(p, 6, 20, M.chrome, x, y - 10, z, 'y'); box(p, x - 5.5, x + 5.5, y - 29, y - 20, z - 17, z + 17, M.chrome); }
@@ -280,7 +282,7 @@ var Kitchen = (function () {
     BASE.forEach(([nr, x, w], i) => {
       const g = cab(x, 1576, 0, nr, 470, -322), open = nr === 7 || nr === 9;
       const f = part(g, { s: 8, o: i, f: [0, -900, 0], name: open ? 'METOD bänkskåp för häll/diskho' : 'METOD bänkskåp', art: { 6: '50417195', 7: '50215475', 8: '10205633', 9: '50215475' }[nr], size: `${w / 10}x60x80 cm`, nr });
-      baseFrame(f, w, 80, 802, open); legs(f, w);
+      baseFrame(f, w, 80, 802, open); legs(f, w, nr);
       if (nr === 6) {
         const s = new THREE.Group(); g.add(s); openers.push({ g: s, kind: 'drawer', out: 470, nr });
         const p = part(s, { s: 25, o: 0, f: [0, -760, 0], name: 'MAXIMERA utdragbar inredning', art: '30417040', size: '30 cm', nr });
@@ -365,7 +367,7 @@ var Kitchen = (function () {
     tags.push({ nr: 4, g: root, at: [-1221, 179, 1200], n: [1, 0] });
     // skåp 2
     let g = cab(-1536, -1940, L, 2, 470, -322);
-    let p = part(g, { s: 10, o: 1, f: [0, -900, 0], name: 'METOD bänkskåp', art: '50205626', size: '60x60x80 cm', nr: 2 }); baseFrame(p, 600, 80, 802); legs(p, 600);
+    let p = part(g, { s: 10, o: 1, f: [0, -900, 0], name: 'METOD bänkskåp', art: '50205626', size: '60x60x80 cm', nr: 2 }); baseFrame(p, 600, 80, 802); legs(p, 600, 2, 12);
     const m = '50549836';
     drawer(g, 600, 80, 400, { o: 10, h: 212, name: 'MAXIMERA låda, hög', art: '90204639', size: '60x60 cm', front: '40475280', mat: m, glass: '50238858', gh: 40 });
     drawer(g, 600, 380, 0, { o: 11, h: 77, name: 'MAXIMERA innerlåda, låg', art: '20204628', size: '60x60 cm', inner: 1, tray: 1 });
@@ -380,7 +382,7 @@ var Kitchen = (function () {
     g = cab(-1536, -1328, L, 3, 1980, -322);
     p = part(g, { s: 11, o: 1, name: 'METOD högskåp för inbyggda vitvaror', art: '50213570', size: '60x60x220 cm', nr: 3,
       path(o, e) { const a = Math.min(1, e / .62), b = Math.max(0, (e - .62) / .38), r = (1 - a) * Math.PI / 2, out = -1000 * (1 - b); o.rotation.x = r; o.position.set(0, out - 300 + 300 * Math.cos(r), 300 * Math.sin(r)); } });
-    closedFrame(p, 600, 600, 80, 2200); legs(p, 600);
+    closedFrame(p, 600, 600, 80, 2200); legs(p, 600, 3);
     [680, 1280].forEach((z, i) => box(part(g, { s: 23, o: i, f: [0, -600, 0], name: 'UTRUSTA fast ventilerat hyllplan', art: '90213573', size: '60x60 cm', nr: 3 }), -282, 282, -296, 270, z - 18, z, M.white));
     p = part(g, { s: 23, o: 2, f: [0, -800, 0], name: 'Er egen inbyggnadsugn', nr: 3 }); box(p, -278, 278, -296, 240, 684, 1270, M.dark); box(p, -297, 297, -318, -298, 684, 1276, M.black); box(p, -240, 240, -322, -318, 740, 1090, M.dark); cyl(p, 8, 480, M.steel, 0, -350, 1130, 'x'); box(p, -80, 80, -321, -318, 1190, 1235, M.zinc);
     p = part(g, { s: 23, o: 3, f: [0, -800, 0], name: 'Er egen inbyggnadsmikro', nr: 3 }); box(p, -278, 278, -296, 200, 1284, 1660, M.dark); box(p, -297, 297, -318, -298, 1284, 1676, M.black); box(p, -260, 130, -322, -318, 1330, 1630, M.dark); box(p, 165, 270, -321, -318, 1560, 1620, M.zinc);
@@ -411,7 +413,7 @@ var Kitchen = (function () {
     for (const y of [y0 + 90, C, y1 - 90]) for (const [x, d] of [[x0, -1], [x1, 1]]) { box(bk, Math.min(x, x + d * 4), Math.max(x, x + d * 4), y - 22, y + 22, 0, 74, M.steel); box(bk, Math.min(x, x + d * 40), Math.max(x, x + d * 40), y - 22, y + 22, 0, 4, M.steel); cyl(bk, 6, 10, M.dark, x + d * 24, y, 8); }
     [[12, -154], [13, -954]].forEach(([nr, y], i) => {
       const g = cab(304, y, R, nr, 470, -322);
-      const f = part(g, { s: 14, o: i, f: [0, 0, 700], name: 'METOD bänkskåp', art: '10205633', size: '80x60x80 cm', nr }); baseFrame(f, 800, 80, 802); legs(f, 800);
+      const f = part(g, { s: 14, o: i, f: [0, 0, 700], name: 'METOD bänkskåp', art: '10205633', size: '80x60x80 cm', nr }); baseFrame(f, 800, 80, 802); legs(f, 800, nr);
       const s = part(g, { s: 14, o: 2 + i, f: [0, 0, 260], name: 'Skruvar genom botten ner i ramen', nr }); for (const x of [-250, 0, 250]) for (const yy of [-110, 130]) cyl(s, 7, 8, M.dark, x, yy, 101);
       const n = 16 + i * 3;
       drawer(g, 800, 80, 400, { o: n, h: 212, name: 'MAXIMERA låda, hög', art: '20204633', size: '80x60 cm', front: '80475283', mat: '40551052', glass: '50238858', gh: 100 });
